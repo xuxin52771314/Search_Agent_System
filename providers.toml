@@ -1,0 +1,38 @@
+[querit]
+url = "https://api.querit.ai/v1/search"
+key = "QUERIT_API_KEY"
+header = "Authorization"
+prefix = "Bearer "
+query = "query"
+count = "count"
+paths = ["results.result", "results", "data.results", "webPages.value"]
+usd_per_1k = 4.0
+
+[exa]
+url = "https://api.exa.ai/search"
+key = "EXA_API_KEY"
+header = "x-api-key"
+query = "query"
+count = "numResults"
+paths = ["results"]
+params = { type = "auto", contents = { highlights = { dynamic = true } } }
+
+[tavily]
+url = "https://api.tavily.com/search"
+key = "TAVILY_API_KEY"
+header = "Authorization"
+prefix = "Bearer "
+query = "query"
+count = "max_results"
+paths = ["results"]
+params = { search_depth = "basic" }
+
+[custom]
+url = "https://example.invalid/search"
+key = "CUSTOM_API_KEY"
+header = "Authorization"
+prefix = "Bearer "
+query = "query"
+count = "count"
+paths = ["results"]
+# usd_per_1k = 1.0

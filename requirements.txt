@@ -1,0 +1,8 @@
+stirrup==0.2.2
+openai==3.76.1
+httpx==0.29.0
+aiohttp==3.14.5
+beautifulsoup4==4.15.0
+python-dotenv==1.2.5
+httpx2==2.18.4
+PySocks==1.7.1
