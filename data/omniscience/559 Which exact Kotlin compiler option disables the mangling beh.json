@@ -1,0 +1,1 @@
+{"id": "aa-559", "problem": "Which exact Kotlin compiler option disables the mangling behavior introduced in version 2.0.0 for calls to Java methods with value classes?", "answer": "-XXLanguage:-MangleCallsToJavaMethodsWithValueClasses", "metadata": {"domain": "Software Engineering", "topic": "Kotlin", "subtopic": "kotlin"}}

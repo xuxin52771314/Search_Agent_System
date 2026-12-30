@@ -1,0 +1,1 @@
+{"id": "aa-562", "problem": "As of January 2025, what is the RSA key size (in bits) of the PGP key used to sign official Kotlin releases published on Maven Central?", "answer": "3072", "metadata": {"domain": "Software Engineering", "topic": "Kotlin", "subtopic": "kotlin"}}

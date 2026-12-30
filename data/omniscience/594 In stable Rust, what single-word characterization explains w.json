@@ -1,0 +1,1 @@
+{"id": "aa-594", "problem": "In stable Rust, what single-word characterization explains why the tuple pattern \"(.., second, ..)\" fails to compile?", "answer": "ambiguous", "metadata": {"domain": "Software Engineering", "topic": "Rust", "subtopic": "Rust"}}

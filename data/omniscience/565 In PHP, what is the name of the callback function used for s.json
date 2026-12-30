@@ -1,0 +1,1 @@
+{"id": "aa-565", "problem": "In PHP, what is the name of the callback function used for stream event notifications by the 'notification' stream context parameter?", "answer": "stream_notification_callback", "metadata": {"domain": "Software Engineering", "topic": "PHP", "subtopic": "php"}}

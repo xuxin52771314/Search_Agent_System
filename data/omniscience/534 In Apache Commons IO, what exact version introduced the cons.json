@@ -1,0 +1,1 @@
+{"id": "aa-534", "problem": "In Apache Commons IO, what exact version introduced the constructor CountingPathVisitor(Counters.PathCounters pathCounters, PathFilter fileFilter, PathFilter directoryFilter)?", "answer": "2.9.0", "metadata": {"domain": "Software Engineering", "topic": "Java", "subtopic": "Java general purpose libraries"}}

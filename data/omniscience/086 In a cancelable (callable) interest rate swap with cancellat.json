@@ -1,0 +1,1 @@
+{"id": "aa-86", "problem": "In a cancelable (callable) interest rate swap with cancellation allowed on a schedule of discrete dates, what is the exercise‑style classification of the embedded swaption?", "answer": "Bermudan", "metadata": {"domain": "Finance", "topic": "Investments", "subtopic": "Derivatives investments"}}

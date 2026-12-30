@@ -1,0 +1,1 @@
+{"id": "aa-551", "problem": "According to the official TypeScript release notes, which minor version first documents that accessing an index beyond a tuple’s declared positions is typed as the union of the tuple’s element types?", "answer": "1.4", "metadata": {"domain": "Software Engineering", "topic": "TypeScript", "subtopic": "typescript"}}

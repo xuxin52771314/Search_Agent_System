@@ -1,0 +1,1 @@
+{"id": "aa-555", "problem": "In TypeScript’s default JSX typing (no library-specific overrides such as a custom JSX.ElementType; e.g., plain TypeScript 5.1+), what return type must a function component have?", "answer": "JSX.Element | null", "metadata": {"domain": "Software Engineering", "topic": "TypeScript", "subtopic": "typescript"}}

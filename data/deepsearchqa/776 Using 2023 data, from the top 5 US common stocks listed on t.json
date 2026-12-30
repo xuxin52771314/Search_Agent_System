@@ -1,0 +1,1 @@
+{"id": "dsqa-775", "problem": "Using 2023 data, from the top 5 US common stocks listed on the nasdaq by market cap, which had a positive change in net cash flow and a positive change in EPS (2022 to 2023 reports on nasdaq). Provide their symbols only.", "answer": "AAPL, MSFT, GOOGL, AMZN", "metadata": {"answer_type": "Set Answer", "problem_category": "Finance & Economics"}}

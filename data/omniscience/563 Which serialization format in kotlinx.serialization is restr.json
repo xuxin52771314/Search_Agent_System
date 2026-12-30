@@ -1,0 +1,1 @@
+{"id": "aa-563", "problem": "Which serialization format in kotlinx.serialization is restricted to the JVM?", "answer": "HOCON", "metadata": {"domain": "Software Engineering", "topic": "Kotlin", "subtopic": "kotlin"}}

@@ -1,0 +1,1 @@
+{"id": "aa-513", "problem": "According to the official Dart 3.x documentation, for a development machine, below what amount of RAM (in gigabytes) is using Dart analyzer plugins discouraged?", "answer": "16", "metadata": {"domain": "Software Engineering", "topic": "Dart", "subtopic": "dart"}}

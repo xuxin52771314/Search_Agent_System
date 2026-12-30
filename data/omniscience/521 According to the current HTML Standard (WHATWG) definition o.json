@@ -1,0 +1,1 @@
+{"id": "aa-521", "problem": "According to the current HTML Standard (WHATWG) definition of the colorspace attribute on <input type=\"color\">, which enumerated keyword is the default?", "answer": "limited-srgb", "metadata": {"domain": "Software Engineering", "topic": "HTML", "subtopic": "html"}}

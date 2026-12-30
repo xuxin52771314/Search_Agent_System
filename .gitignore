@@ -16,7 +16,14 @@ secrets.*
 .vscode/
 __pycache__/
 *.pyc
-data/
+/data/*
+!/data/deepsearchqa/
+!/data/omniscience/
+!/data/browsecomp/
+/data/*/*
+!/data/deepsearchqa/[0-9][0-9][0-9] *.json
+!/data/omniscience/[0-9][0-9][0-9] *.json
+!/data/browsecomp/[0-9][0-9][0-9][0-9].json
 runs/
 .DS_Store
 .ruff_cache/

@@ -3,11 +3,13 @@ Use Search to find links and snippets first, then Fetch full pages only when you
 
 ## AA Search API 本地评测
 
-依据 [AA 官方方法](https://artificialanalysis.ai/methodology/search-api) 与 [公开榜单](https://artificialanalysis.ai/agents/search-api) 构建，2026-12-29 核对。用于同题比较产品版本，结果仅代表本地公开代理评测。运行 `prepare` 可下载三套公开数据，题库和个人运行记录不随仓库分发。
+依据 [AA 官方方法](https://artificialanalysis.ai/methodology/search-api) 与 [公开榜单](https://artificialanalysis.ai/agents/search-api) 构建，2026-12-29 核对。用于同题比较产品版本，结果仅代表本地公开代理评测。仓库包含 [DeepSearchQA](https://huggingface.co/datasets/google/deepsearchqa) 900 题、[BrowseComp](https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py) 1,266 题和 [AA-Omniscience Public](https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public) 600 题，每题一个 JSON。缺少本地汇总缓存时，评测直接读取这些文件。
+
+BrowseComp 使用上游编码，保留 canary。需要查看单题时，安装依赖后在本地运行 `.venv/bin/python datasets_aa.py --export-browsecomp`，文件会写入 Git 忽略的 `data/browsecomp.local/`。请勿将展开后的明文公开发布。
 
 ## 第一次运行
 
-密钥读取顺序为已导出的环境变量、项目 `.env`、macOS 上的 `~/Library/Application Support/AA_banchmark/credentials.env`。提交前用 `.venv/bin/python key_guard.py` 检查待发布文件。在新仓库或克隆目录用 `.venv/bin/python key_guard.py --install` 安装本地提交检查。检查已知密钥格式与私有文件，仍需审阅暂存差异。不要上传题库、原始运行记录或密钥文件。
+密钥读取顺序为已导出的环境变量、项目 `.env`、macOS 上的 `~/Library/Application Support/AA_banchmark/credentials.env`。提交前用 `.venv/bin/python key_guard.py` 检查待发布文件。在新仓库或克隆目录用 `.venv/bin/python key_guard.py --install` 安装本地提交检查。检查已知密钥格式与私有文件，仍需审阅暂存差异。不要上传明文 BrowseComp、原始运行记录或密钥文件。
 
 使用 Python 3.12 或更新版本。在仓库根目录运行以下命令。
 
@@ -57,6 +59,6 @@ python3 -m venv .venv
 
 ## 查看结果
 
-runs/<实验名>/report.md 是对比表，summary.json 含详细指标，manifest.json 固定样本编号和评测配置。各配置目录按题保存答案、裁判说明、耗时、token 数、查询、链接和抓取状态。编号是本地数据数组从零开始的索引。data/ 与 runs/ 已忽略，请勿公开索引或上传题库。prepare --refresh 会更新缓存，跨实验比较时应保留同一版本。
+runs/<实验名>/report.md 是对比表，summary.json 含详细指标，manifest.json 固定样本编号和评测配置。各配置目录按题保存答案、裁判说明、耗时、token 数、查询、链接和抓取状态。编号是本地数据数组从零开始的索引。汇总缓存与 runs/ 已忽略。prepare --refresh 会更新缓存，跨实验比较时应保留同一版本。
 
 时间和费用也按题集等权汇总。实测耗时包含网页抓取和客户端开销。设置 AA_OUTPUT_TPS 后，估算秒数按模型输出 tokens 除以速率再加搜索调用耗时之和，工具并行时可能高估。根据实际费率设置 AA_INPUT、AA_CACHED、AA_OUTPUT（美元/百万 tokens）和 usd_per_1k（美元/千次搜索）。前轮历史按缓存价近似计费，合计不含裁判、失败重试和额外增值服务，缺少费率时显示 N/A。

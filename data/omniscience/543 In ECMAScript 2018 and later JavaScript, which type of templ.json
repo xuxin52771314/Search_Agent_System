@@ -1,0 +1,1 @@
+{"id": "aa-543", "problem": "In ECMAScript 2018 and later JavaScript, which type of template literal is never allowed to contain octal escape sequences, regardless of strict mode?", "answer": "untagged", "metadata": {"domain": "Software Engineering", "topic": "JavaScript", "subtopic": "javascript"}}

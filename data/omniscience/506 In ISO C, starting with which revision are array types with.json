@@ -1,0 +1,1 @@
+{"id": "aa-506", "problem": "In ISO C, starting with which revision are array types with non-constant bounds (VLAs) considered compatible with any array type that has a compatible element type?", "answer": "C99", "metadata": {"domain": "Software Engineering", "topic": "C", "subtopic": "C programming language"}}

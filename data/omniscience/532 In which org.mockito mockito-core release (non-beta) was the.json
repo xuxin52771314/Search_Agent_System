@@ -1,0 +1,1 @@
+{"id": "aa-532", "problem": "In which org.mockito:mockito-core release (non-beta) was the class org.mockito.exceptions.misusing.UnfinishedMockingSessionException first added?", "answer": "2.7.0", "metadata": {"domain": "Software Engineering", "topic": "Java", "subtopic": "Java testing libraries"}}

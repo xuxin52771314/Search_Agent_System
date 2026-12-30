@@ -1,0 +1,1 @@
+{"id": "aa-515", "problem": "Which lint rule name enables the Dart analyzer diagnostic that prefers 'is!' over negating 'is'?", "answer": "prefer_is_not_operator", "metadata": {"domain": "Software Engineering", "topic": "Dart", "subtopic": "dart"}}

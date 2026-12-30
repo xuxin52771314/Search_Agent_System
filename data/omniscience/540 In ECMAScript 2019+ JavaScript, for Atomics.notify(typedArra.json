@@ -1,0 +1,1 @@
+{"id": "aa-540", "problem": "In ECMAScript 2019+ JavaScript, for Atomics.notify(typedArray, index, count), when typedArray is an Int32Array or BigInt64Array that views a non-shared ArrayBuffer, what numeric value is returned?", "answer": "0", "metadata": {"domain": "Software Engineering", "topic": "JavaScript", "subtopic": "javascript"}}

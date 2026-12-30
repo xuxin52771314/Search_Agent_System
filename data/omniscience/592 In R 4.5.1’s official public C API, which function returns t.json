@@ -1,0 +1,1 @@
+{"id": "aa-592", "problem": "In R 4.5.1’s official public C API, which function returns the body expression for both compiled and uncompiled closures?", "answer": "R_ClosureExpr", "metadata": {"domain": "Software Engineering", "topic": "R", "subtopic": "R programming language"}}

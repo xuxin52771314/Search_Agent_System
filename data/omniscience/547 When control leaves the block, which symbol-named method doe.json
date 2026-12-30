@@ -1,0 +1,1 @@
+{"id": "aa-547", "problem": "When control leaves the block, which symbol-named method does an \"await using\" declaration await?", "answer": "[Symbol.asyncDispose]()", "metadata": {"domain": "Software Engineering", "topic": "TypeScript", "subtopic": "typescript"}}

@@ -1,0 +1,1 @@
+{"id": "aa-531", "problem": "As of Java SE 22, counting only type contexts (not declaration contexts), how many type contexts are covered by the enum constant TYPE_USE of java.lang.annotation.ElementType?", "answer": "17", "metadata": {"domain": "Software Engineering", "topic": "Java", "subtopic": "java"}}

@@ -1,0 +1,1 @@
+{"id": "aa-561", "problem": "As of Kotlin 1.4 through Kotlin 2.x, which DWARF major version does Kotlin/Native’s generated debug information target?", "answer": "2", "metadata": {"domain": "Software Engineering", "topic": "Kotlin", "subtopic": "kotlin"}}

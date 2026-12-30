@@ -1,0 +1,1 @@
+{"id": "aa-550", "problem": "What enumerability do class get and set accessors have in TypeScript 3.9's emitted output?", "answer": "non-enumerable", "metadata": {"domain": "Software Engineering", "topic": "TypeScript", "subtopic": "typescript"}}

@@ -1,0 +1,1 @@
+{"id": "aa-577", "problem": "While a module is being located during execution with the -m option, what exact string is assigned to sys.argv[0]?", "answer": "-m", "metadata": {"domain": "Software Engineering", "topic": "Python", "subtopic": "python"}}

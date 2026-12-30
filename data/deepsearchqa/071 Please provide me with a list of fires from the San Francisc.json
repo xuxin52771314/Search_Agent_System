@@ -1,0 +1,1 @@
+{"id": "dsqa-070", "problem": "Please provide me with a list of fires from the San Francisco database of fires up to May 2024 that involved more than 1000 suppression units and had the date of the incident after 2010. Please give the incident number of these fires.", "answer": "11120831, 14018336", "metadata": {"answer_type": "Set Answer", "problem_category": "History"}}

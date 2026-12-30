@@ -1,0 +1,1 @@
+{"id": "aa-505", "problem": "In ISO C11 and later (<threads.h>), which C time base constant does the standard specify thrd_sleep uses to measure the elapsed interval (for its “no less than requested” guarantee)?", "answer": "TIME_UTC", "metadata": {"domain": "Software Engineering", "topic": "C", "subtopic": "C programming language"}}

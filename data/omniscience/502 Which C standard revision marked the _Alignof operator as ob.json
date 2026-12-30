@@ -1,0 +1,1 @@
+{"id": "aa-502", "problem": "Which C standard revision marked the _Alignof operator as obsolescent (i.e., formally discouraged) in favor of the new alignof keyword?", "answer": "C23", "metadata": {"domain": "Software Engineering", "topic": "C", "subtopic": "C programming language"}}

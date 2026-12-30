@@ -6,7 +6,9 @@ import hashlib
 import io
 import json
 import random
+import re
 import time
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -94,8 +96,28 @@ def normalize(name, rows):
     return tasks
 
 
+def bundled(name):
+    rows = []
+    for path in sorted((DATA / name).glob("*.json")):
+        item = json.loads(path.read_text(encoding="utf-8"))
+        if name == "browsecomp":
+            rows.append(item)
+        else:
+            row = dict(item["metadata"], problem=item["problem"], answer=item["answer"])
+            if (
+                name == "deepsearchqa"
+                and row["answer_type"] == "Set Answer"
+                and row["answer"] == "None"
+            ):
+                row["answer"] = None
+            rows.append(row)
+    return normalize(name, rows)
+
+
 def load(name, prepare=False, refresh=False):
     path = DATA / (name + ".json")
+    if not refresh and not path.exists() and (DATA / name).is_dir():
+        return bundled(name)
     if refresh or not path.exists():
         if not prepare:
             raise SystemExit(f"Missing {path}. Run python bench.py prepare")
@@ -121,3 +143,34 @@ def sample(name, limit, seed):
             raise ValueError("Public domain distribution changed")
         tasks = [t for block in zip(*groups.values()) for t in block]
     return tasks[: min(limit or SIZES[name], SIZES[name])]
+
+
+def export_browsecomp():
+    folder = DATA / "browsecomp.local"
+    folder.mkdir(mode=0o700, exist_ok=True)
+    for index, path in enumerate(sorted((DATA / "browsecomp").glob("*.json")), 1):
+        row = json.loads(path.read_text(encoding="utf-8"))
+        question = read_field(row["problem"], row["canary"])
+        title = unicodedata.normalize("NFC", question.strip()[:60])
+        title = re.sub(r'[\\/:*?"<>|\x00-\x1f]', " ", title)
+        title = " ".join(title.split()).rstrip(". ")
+        item = {
+            "id": row["id"],
+            "problem": question,
+            "answer": read_field(row["answer"], row["canary"]),
+            "metadata": {"problem_topic": row["problem_topic"]},
+        }
+        target = folder / f"{index:03d} {title}.json"
+        if target.exists() and json.loads(target.read_text(encoding="utf-8")) == item:
+            continue
+        with target.open("x", encoding="utf-8") as stream:
+            print(json.dumps(item, ensure_ascii=False), file=stream)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--export-browsecomp", required=True, action="store_true")
+    parser.parse_args()
+    export_browsecomp()

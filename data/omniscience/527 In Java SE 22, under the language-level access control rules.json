@@ -1,0 +1,1 @@
+{"id": "aa-527", "problem": "In Java SE 22, under the language-level access control rules, how many distinct contexts are explicitly listed where access to a private member of a top‑level type is permitted?", "answer": "3", "metadata": {"domain": "Software Engineering", "topic": "Java", "subtopic": "java"}}

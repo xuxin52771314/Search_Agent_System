@@ -1,0 +1,1 @@
+{"id": "aa-544", "problem": "Which browser’s developer console shows, verbatim, the strict‑mode error message: TypeError: 'arguments', 'callee', and 'caller' cannot be accessed in this context.?", "answer": "Safari", "metadata": {"domain": "Software Engineering", "topic": "JavaScript", "subtopic": "javascript"}}

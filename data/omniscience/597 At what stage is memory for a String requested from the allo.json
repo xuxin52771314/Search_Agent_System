@@ -1,0 +1,1 @@
+{"id": "aa-597", "problem": "At what stage is memory for a String requested from the allocator in Rust? (one word)", "answer": "runtime", "metadata": {"domain": "Software Engineering", "topic": "Rust", "subtopic": "Rust"}}

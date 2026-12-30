@@ -1,0 +1,1 @@
+{"id": "aa-517", "problem": "In Go 1.25.1 crypto/internal/fips140/ecdsa, for what testing purpose should TestingOnlyNewDRBG be used?", "answer": "ACVP", "metadata": {"domain": "Software Engineering", "topic": "Go", "subtopic": "go"}}

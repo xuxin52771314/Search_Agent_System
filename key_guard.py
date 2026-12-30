@@ -48,7 +48,14 @@ def private_path(path):
         or name.endswith(
             (".pem", ".key", ".p12", ".pfx", ".log", ".local.toml", ".local.json")
         )
-        or bool({"runs", "data", ".venv"} & set(path.parts))
+        or bool({"runs", ".venv"} & set(path.parts))
+        or (
+            "data" in path.parts
+            and not re.fullmatch(
+                r"data/(?:browsecomp/\d{4}|(?:deepsearchqa|omniscience)/\d{3} [^/]+)\.json",
+                path.as_posix(),
+            )
+        )
     )
 
 

@@ -1,0 +1,1 @@
+{"id": "aa-572", "problem": "In which Python version did shlex.split begin raising an exception when the s argument is None?", "answer": "3.12", "metadata": {"domain": "Software Engineering", "topic": "Python", "subtopic": "python"}}

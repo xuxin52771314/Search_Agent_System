@@ -1,0 +1,1 @@
+{"id": "aa-537", "problem": "In ECMAScript 2025 and later (and TypeScript targets/libraries aligned to that spec), which symbol category does WeakSet.prototype.add() accept as a value: registered or non-registered?", "answer": "non-registered", "metadata": {"domain": "Software Engineering", "topic": "JavaScript", "subtopic": "javascript"}}

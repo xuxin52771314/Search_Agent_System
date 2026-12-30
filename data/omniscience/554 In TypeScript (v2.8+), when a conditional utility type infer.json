@@ -1,0 +1,1 @@
+{"id": "aa-554", "problem": "In TypeScript (v2.8+), when a conditional/utility type infers from an overloaded function type that has multiple call signatures, which overload position is used for the inference?", "answer": "last", "metadata": {"domain": "Software Engineering", "topic": "TypeScript", "subtopic": "typescript"}}

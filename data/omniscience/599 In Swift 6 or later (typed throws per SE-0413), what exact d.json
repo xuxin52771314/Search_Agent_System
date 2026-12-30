@@ -1,0 +1,1 @@
+{"id": "aa-599", "problem": "In Swift 6 or later (typed throws per SE-0413), what exact declaration syntax specifies that a function throws only StatisticsError values?", "answer": "throws(StatisticsError)", "metadata": {"domain": "Software Engineering", "topic": "Swift", "subtopic": "swift"}}

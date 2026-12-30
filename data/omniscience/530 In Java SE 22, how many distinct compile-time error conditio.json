@@ -1,0 +1,1 @@
+{"id": "aa-530", "problem": "In Java SE 22, how many distinct compile-time error conditions are defined specifically for the yield statement (excluding general switch/block rules)?", "answer": "3", "metadata": {"domain": "Software Engineering", "topic": "Java", "subtopic": "java"}}

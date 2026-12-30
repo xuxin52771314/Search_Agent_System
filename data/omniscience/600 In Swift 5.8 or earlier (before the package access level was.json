@@ -1,0 +1,1 @@
+{"id": "aa-600", "problem": "In Swift 5.8 or earlier (before the package access level was introduced), how many access control levels are provided?", "answer": "5", "metadata": {"domain": "Software Engineering", "topic": "Swift", "subtopic": "swift"}}

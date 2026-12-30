@@ -1,0 +1,1 @@
+{"id": "aa-545", "problem": "In React’s Canary Fragment refs API, which FragmentInstance method returns a flat array of DOMRect objects for all children?", "answer": "getClientRects", "metadata": {"domain": "Software Engineering", "topic": "JavaScript", "subtopic": "Javascript frontend frameworks"}}

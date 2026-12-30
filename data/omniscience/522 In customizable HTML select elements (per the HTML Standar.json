@@ -1,0 +1,1 @@
+{"id": "aa-522", "problem": "In customizable HTML <select> elements (per the HTML Standard update merged in July 2025), which additional HTML element is newly permitted as a direct child of an <optgroup>?", "answer": "legend", "metadata": {"domain": "Software Engineering", "topic": "HTML", "subtopic": "html"}}

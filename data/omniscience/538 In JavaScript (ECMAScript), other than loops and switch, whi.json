@@ -1,0 +1,1 @@
+{"id": "aa-538", "problem": "In JavaScript (ECMAScript), other than loops and switch, which statement type is labeled so that a labeled break can exit a non-loop section of code?", "answer": "block", "metadata": {"domain": "Software Engineering", "topic": "JavaScript", "subtopic": "javascript"}}

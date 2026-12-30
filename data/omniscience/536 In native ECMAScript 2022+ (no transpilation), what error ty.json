@@ -1,0 +1,1 @@
+{"id": "aa-536", "problem": "In native ECMAScript 2022+ (no transpilation), what error type is thrown if a class’s static initialization block reads a private static field before that field’s initializer has run?", "answer": "TypeError", "metadata": {"domain": "Software Engineering", "topic": "JavaScript", "subtopic": "javascript"}}

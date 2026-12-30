@@ -1,0 +1,1 @@
+{"id": "aa-581", "problem": "In Python 3.13, which short-form dis module command-line option displays instruction offsets?", "answer": "-O", "metadata": {"domain": "Software Engineering", "topic": "Python", "subtopic": "python"}}

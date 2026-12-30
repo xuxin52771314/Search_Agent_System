@@ -1,0 +1,1 @@
+{"id": "aa-568", "problem": "In which PHP stable release (major.minor.patch) was reinitializing readonly properties during object cloning via __clone() first permitted?", "answer": "8.3.0", "metadata": {"domain": "Software Engineering", "topic": "PHP", "subtopic": "php"}}

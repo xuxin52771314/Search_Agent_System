@@ -1,0 +1,1 @@
+{"id": "aa-573", "problem": "Which generator class must be used for a policy with cte_type set to 8bit?", "answer": "BytesGenerator", "metadata": {"domain": "Software Engineering", "topic": "Python", "subtopic": "python"}}
