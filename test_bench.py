@@ -10,7 +10,7 @@ import httpx
 import httpx2
 
 from bench import run
-from datasets_aa import SIZES
+from datasets_aa import SIZES, browsecomp_item
 from evaluate import Counts, f1, judge
 from report import summary, write
 from search_tools import public_ip, screen
@@ -94,6 +94,28 @@ async def fake_http(request):
 
 
 class Tests(unittest.IsolatedAsyncioTestCase):
+    def test_browsecomp_formats(self):
+        plain = {
+            "id": "example",
+            "problem": "Question",
+            "answer": "Answer",
+            "metadata": {"problem_topic": "Test"},
+        }
+        encoded = {
+            "id": "example",
+            "problem": "encoded-question",
+            "answer": "encoded-answer",
+            "problem_topic": "Test",
+            "canary": "marker",
+        }
+        with patch(
+            "datasets_aa.read_field", side_effect=["Question", "Answer"]
+        ) as decode:
+            self.assertEqual(browsecomp_item(plain), plain)
+            decode.assert_not_called()
+            self.assertEqual(browsecomp_item(encoded), plain)
+            self.assertEqual(decode.call_count, 2)
+
     def test_querit(self):
         cfg = tomllib.loads(Path(__file__).with_name("providers.toml").read_text())[
             "querit"

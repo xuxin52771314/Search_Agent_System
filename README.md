@@ -5,11 +5,11 @@ Use Search to find links and snippets first, then Fetch full pages only when you
 
 依据 [AA 官方方法](https://artificialanalysis.ai/methodology/search-api) 与 [公开榜单](https://artificialanalysis.ai/agents/search-api) 构建，2026-12-29 核对。用于同题比较产品版本，结果仅代表本地公开代理评测。仓库包含 [DeepSearchQA](https://huggingface.co/datasets/google/deepsearchqa) 900 题、[BrowseComp](https://github.com/openai/simple-evals/blob/main/browsecomp_eval.py) 1,266 题和 [AA-Omniscience Public](https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public) 600 题，每题一个 JSON。缺少本地汇总缓存时，评测直接读取这些文件。
 
-BrowseComp 使用上游编码，保留 canary。需要查看单题时，安装依赖后在本地运行 `.venv/bin/python datasets_aa.py --export-browsecomp`，文件会写入 Git 忽略的 `data/browsecomp.local/`。请勿将展开后的明文公开发布。
+BrowseComp 单题使用 UTF-8 明文 JSON，字段为 `id`、`problem`、`answer` 和 `metadata`。加载器同时支持上游编码的汇总缓存。公开答案可能被搜索引擎收录。评测时请排除本仓库、镜像和转载页面，并保留污染过滤。
 
 ## 第一次运行
 
-密钥读取顺序为已导出的环境变量、项目 `.env`、macOS 上的 `~/Library/Application Support/AA_banchmark/credentials.env`。提交前用 `.venv/bin/python key_guard.py` 检查待发布文件。在新仓库或克隆目录用 `.venv/bin/python key_guard.py --install` 安装本地提交检查。检查已知密钥格式与私有文件，仍需审阅暂存差异。不要上传明文 BrowseComp、原始运行记录或密钥文件。
+密钥读取顺序为已导出的环境变量、项目 `.env`、macOS 上的 `~/Library/Application Support/AA_banchmark/credentials.env`。提交前用 `.venv/bin/python key_guard.py` 检查待发布文件。在新仓库或克隆目录用 `.venv/bin/python key_guard.py --install` 安装本地提交检查。检查已知密钥格式与私有文件，仍需审阅暂存差异。不要上传原始运行记录或密钥文件。
 
 使用 Python 3.12 或更新版本。在仓库根目录运行以下命令。
 
