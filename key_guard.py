@@ -52,7 +52,7 @@ def private_path(path):
         or (
             "data" in path.parts
             and not re.fullmatch(
-                r"data/(?:browsecomp/\d{4}|(?:deepsearchqa|omniscience)/\d{3} [^/]+)\.json",
+                r"data/(?:browsecomp/\d{3,4}|(?:deepsearchqa|omniscience)/\d{3}) [^/]+\.json",
                 path.as_posix(),
             )
         )

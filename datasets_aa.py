@@ -96,9 +96,16 @@ def normalize(name, rows):
     return tasks
 
 
+def question_files(name):
+    return sorted(
+        (DATA / name).glob("*.json"),
+        key=lambda path: int(path.stem.partition(" ")[0]),
+    )
+
+
 def bundled(name):
     rows = []
-    for path in sorted((DATA / name).glob("*.json")):
+    for path in question_files(name):
         item = json.loads(path.read_text(encoding="utf-8"))
         if name == "browsecomp":
             rows.append(item)
@@ -148,7 +155,7 @@ def sample(name, limit, seed):
 def export_browsecomp():
     folder = DATA / "browsecomp.local"
     folder.mkdir(mode=0o700, exist_ok=True)
-    for index, path in enumerate(sorted((DATA / "browsecomp").glob("*.json")), 1):
+    for index, path in enumerate(question_files("browsecomp"), 1):
         row = json.loads(path.read_text(encoding="utf-8"))
         question = read_field(row["problem"], row["canary"])
         title = unicodedata.normalize("NFC", question.strip()[:60])
