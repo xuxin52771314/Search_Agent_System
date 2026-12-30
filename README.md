@@ -19,23 +19,23 @@ python3 -m venv .venv
 .venv/bin/python bench.py prepare
 ```
 
-可用 `--judge huayan` 让裁判使用华彦接口。默认裁判使用 OpenAI。密钥可直接使用环境变量或在项目的 .env 中设置，变量名见 .env.example。已导出的环境变量优先。主模型与无搜索基线使用 HUAYAN_API_KEY 请求 https://cn.huayanapi.com:27502/v1/responses 。裁判使用 OPENAI_API_KEY 和 OPENAI_BASE_URL，模型由 AA_JUDGE_MODEL 指定。默认搜索配置还需要 QUERIT_API_KEY。密钥不要写入 providers.toml、URL 或命令行。运行记录中会保留配置、答案、查询与来源 URL。
+可用 `--judge huayan` 让裁判使用华彦接口。默认裁判使用 OpenAI。密钥可直接使用环境变量或在项目的 .env 中设置，变量名见 .env.example。已导出的环境变量优先。主模型与无搜索基线使用 HUAYAN_API_KEY 请求 https://cn.huayanapi.com:27502/v1/responses 。裁判使用 OPENAI_API_KEY 和 OPENAI_BASE_URL，模型由 AA_JUDGE_MODEL 指定。默认搜索配置还需要 SEARCH_API_KEY。密钥不要写入 providers.toml、URL 或命令行。运行记录中会保留配置、答案、查询与来源 URL。
 
 ```sh
 # 仅检查抽样和密钥状态，不调用服务
 .venv/bin/python bench.py plan --full
 
-# 每套各 1 题，比较无搜索与 Querit。run 会产生实际费用
+# 每套各 1 题，比较无搜索与 Search API。run 会产生实际费用
 .venv/bin/python bench.py run --name pilot
 
 # 指定 3 组，每套 10 题，固定抽样
-.venv/bin/python bench.py run --name compare10 --providers baseline querit exa --limit 10 --seed 42
+.venv/bin/python bench.py run --name compare10 --providers baseline search_api exa --limit 10 --seed 42
 
 # 单独排查 DeepSearchQA，单项不生成综合指数
-.venv/bin/python bench.py run --name deep --suites deepsearchqa --providers querit --limit 20
+.venv/bin/python bench.py run --name deep --suites deepsearchqa --providers search_api --limit 20
 
 # 全量 1700 题 × 2 组。先确认配额和费用
-.venv/bin/python bench.py run --full --name full01 --providers baseline querit --workers 1
+.venv/bin/python bench.py run --full --name full01 --providers baseline search_api --workers 1
 
 # 查看已完成结果，离线运行测试
 .venv/bin/python bench.py report --name pilot
@@ -46,7 +46,7 @@ python3 -m venv .venv
 
 ## 接入自家 API
 
-在 providers.toml 复制 custom 段，修改段名、url、密钥环境变量名、鉴权头、query 和 count 对应的字段。支持 POST JSON，params 传固定参数，paths 指向结果数组，例如 results.result。每条结果用 url、link 或 href 字段提供原文链接。若使用其他协议，请调整 search_tools.py 的 Web.send 和 screen。按 [Querit 文档](https://www.querit.ai/en/docs/api/search) 预设返回字段，按标准按量价设为每千次 4 美元，实际合同价可调整 usd_per_1k。Exa 和 Tavily 没有预填价格。
+默认的 `search_api` 使用 POST JSON 和 Bearer 鉴权。将搜索接口完整地址填入 `SEARCH_API_URL`，将不含 Bearer 前缀的密钥填入 `SEARCH_API_KEY`。在 `providers.toml` 中按服务文档设置 `query`、`count`、固定参数 `params` 和结果数组路径 `paths`。每条结果用 `url`、`link` 或 `href` 提供原文链接。需要比较多个服务时，可复制 `custom` 段并设置不同的名称和接口。按实际合同价设置 `usd_per_1k`，未配置时费用显示 N/A。
 
 ## 评测口径
 

@@ -116,9 +116,9 @@ class Tests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(browsecomp_item(encoded), plain)
             self.assertEqual(decode.call_count, 2)
 
-    def test_querit(self):
+    def test_search_api(self):
         cfg = tomllib.loads(Path(__file__).with_name("providers.toml").read_text())[
-            "querit"
+            "search_api"
         ]
         body = {
             "results": {

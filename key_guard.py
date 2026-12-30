@@ -12,7 +12,7 @@ from pathlib import Path
 HOOK_SCOPE = None
 CREDENTIALS = Path.home() / "Library/Application Support/AA_banchmark/credentials.env"
 TOKEN = re.compile(
-    rb"(?i)(?:\b(?:querit-sk-|sk-|tvly-|gh[pousr]_|github_pat_)[a-z0-9_.-]{16,}"
+    rb"(?i)(?:\b(?:sk-|tvly-|gh[pousr]_|github_pat_)[a-z0-9_.-]{16,}"
     rb"|\bbearer[ \t]+[a-z0-9._~+/-]{16,}"
     rb"|-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----"
     rb"|(?:api[_-]?key|access[_-]?token|client[_-]?secret)['\"]?\s*[:=][ \t]*['\"]?[a-z0-9_.+/-]{16,})"

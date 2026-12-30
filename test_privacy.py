@@ -11,7 +11,7 @@ from key_guard import check_output
 class PrivacyTest(unittest.TestCase):
     def test_private_output(self):
         with self.assertRaises(ValueError):
-            check_output("querit-sk-" + "a" * 25)
+            check_output("service-sk-" + "a" * 25)
 
     def test_hook(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -24,7 +24,7 @@ class PrivacyTest(unittest.TestCase):
                 [sys.executable, "key_guard.py", "--install"], cwd=sub, check=True
             )
             hook = root / ".git/hooks/pre-commit"
-            fake = "querit-sk-" + "a" * 25
+            fake = "service-sk-" + "a" * 25
             for name, content, code in [
                 ("other.txt", fake, 0),
                 ("demo/example.py", "print(1)", 0),

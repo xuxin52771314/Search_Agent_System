@@ -1,12 +1,12 @@
-[querit]
-url = "https://api.querit.ai/v1/search"
-key = "QUERIT_API_KEY"
+[search_api]
+url_env = "SEARCH_API_URL"
+key = "SEARCH_API_KEY"
 header = "Authorization"
 prefix = "Bearer "
 query = "query"
 count = "count"
 paths = ["results.result", "results", "data.results", "webPages.value"]
-usd_per_1k = 4.0
+# usd_per_1k = 1.0
 
 [exa]
 url = "https://api.exa.ai/search"

@@ -155,7 +155,7 @@ def main():
         "--regrade-from", help="Only judge existing answers from another run"
     )
     parser.add_argument("--judge", choices=["openai", "huayan"], default="openai")
-    parser.add_argument("--providers", nargs="+", default=["baseline", "querit"])
+    parser.add_argument("--providers", nargs="+", default=["baseline", "search_api"])
     parser.add_argument("--suites", nargs="+", choices=list(SIZES), default=list(SIZES))
     sizes = parser.add_mutually_exclusive_group()
     sizes.add_argument("--limit", type=int, default=1, help="per suite")
@@ -185,6 +185,9 @@ def main():
         if p not in configs or not re.fullmatch(r"[A-Za-z0-9_-]+", p):
             parser.error(f"Unknown provider {p}")
     providers = {p: configs[p] for p in args.providers}
+    for config in providers.values():
+        if config and "url_env" in config:
+            config["url"] = os.getenv(config["url_env"], "").strip()
     manifest, tasks = plan(args, providers)
     check_output(json.dumps(manifest))
     print(
@@ -201,6 +204,9 @@ def main():
         + [v["key"] for v in providers.values() if v]
         if not os.getenv(k)
     ]
+    missing.extend(
+        v["url_env"] for v in providers.values() if v and "url_env" in v and not v["url"]
+    )
     if missing:
         print("Missing:", ", ".join(missing))
     if args.command == "plan":
